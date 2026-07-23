@@ -6,10 +6,10 @@ using `notes/TEMPLATE.md` (e.g. `notes/month-1-foundations/day-01-what-is-an-ai-
 
 ## Month 1 — Foundations, Pre-trained Models, Safety, Open Source (Days 1-28)
 
-- [ ] Day 1 — What is an AI Engineer? (AI Engineer vs ML Engineer)
-- [ ] Day 2 — Role of an AI Engineer (Frontend/Backend/Full-Stack impact)
-- [ ] Day 3 — LLM Basics
-- [ ] Day 4 — Common Terminology I (tokens, context window, hallucination, weights/parameters)
+- [x] Day 1 — What is an AI Engineer? (AI Engineer vs ML Engineer) — [notes](notes/month-1-foundations/day-01-what-is-an-ai-engineer.md)
+- [x] Day 2 — Role of an AI Engineer (Frontend/Backend/Full-Stack impact) — [notes](notes/month-1-foundations/day-02-role-of-an-ai-engineer.md)
+- [x] Day 3 — LLM Basics — [notes](notes/month-1-foundations/day-03-llm-basics.md)
+- [x] Day 4 — Common Terminology I (tokens, context window, hallucination, weights/parameters) — [notes](notes/month-1-foundations/day-04-common-terminology-1.md)
 - [ ] Day 5 — Common Terminology II (fine-tuning vs prompting, RAG, agents, prompt injection, AI vs AGI)
 - [ ] Day 6 — Popular AI Models I (OpenAI, Anthropic Claude, Google Gemini)
 - [ ] Day 7 — Popular AI Models II (Azure AI, AWS Sagemaker, Hugging Face, Mistral, Cohere)
