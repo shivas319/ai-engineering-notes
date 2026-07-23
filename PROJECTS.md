@@ -93,16 +93,39 @@ agents manually (D79), output parsing & error handling (D80), native function ca
 **Pitch:** A team of specialized agents collaborating on a non-trivial deliverable
 (e.g. a "software team": planner → coder → reviewer → tester; or a "content studio":
 researcher → writer → editor → fact-checker), coordinated by an orchestrator with
-shared state.
+shared state — and backed by a **first-class long-term memory subsystem** so the
+team remembers prior runs, user preferences, and accumulated knowledge across
+sessions.
 
 **Why it's complex:** orchestration patterns (planner-executor, DAG of agents),
 inter-agent communication & shared memory/state, handling partial failures in a
 multi-step graph, deciding sequential vs parallel execution, avoiding compounding
-errors across agents.
+errors across agents — plus a persistent memory layer with real trade-offs
+(what to store, how to retrieve it, when to forget).
 
-**Roadmap coverage:** agent memory basics & maintenance & management (D71-73), agent
-architectures — ReAct, CoT+RAG, planner-executor/DAG/ToT (D74-76), agent frameworks
-(D82-83), build an agent w/ a framework (D84) + add-on: LangGraph.
+**Memory ticket cluster (first-class, learn D71-73 deliberately here):**
+- **Short-term memory** — within-prompt conversation/turn history and how it's
+  passed between agents in a single run.
+- **Long-term persistent store** — back memory with a vector DB (semantic recall) +
+  SQL/structured store (facts, user profile); design the schema and retrieval query.
+- **Episodic vs semantic memory** — separate "what happened in run X" (episodic)
+  from "durable facts/preferences the system knows" (semantic), and store/retrieve
+  each differently.
+- **User-profile memory** — persist stable facts about the user across sessions and
+  inject the relevant ones into context.
+- **Summarization & compression** — compress old episodes into summaries instead of
+  storing raw transcripts, to stay within context/cost budgets.
+- **Forgetting / aging policy** — a strategy (recency, relevance, TTL) for pruning or
+  down-weighting stale memories so the store doesn't grow unbounded or poison recall.
+
+**Roadmap coverage:** agent memory basics — short vs long-term (D71), maintaining
+memory — within-prompt / vector DB / SQL / custom, episodic vs semantic (D72), memory
+management — user-profile storage, summarization/compression, forgetting/aging (D73);
+agent architectures — ReAct, CoT+RAG, planner-executor/DAG/ToT (D74-76), agent
+frameworks (D82-83), build an agent w/ a framework (D84) + add-on: LangGraph.
+
+> The long-term memory subsystem built here is reused and integrated in the Capstone
+> (Project 10), where it must work end-to-end alongside RAG, tools, and guardrails.
 
 ---
 
@@ -175,9 +198,10 @@ source AI (D20), Hugging Face hub/tools/Transformers.js (D21-23), Ollama & SDK
 ## 10. Capstone — Production AI Agent Product (Deployed)
 
 **Pitch:** A complete, deployed product that combines everything: a RAG-powered,
-multi-agent assistant with memory, tools (via your MCP server), guardrails,
-observability, and streaming UI — containerized and running on a cloud host with
-CI/CD.
+multi-agent assistant with the **long-term memory subsystem from Project 5** (now
+integrated end-to-end so it remembers users across sessions in production), tools
+(via your MCP server), guardrails, observability, and streaming UI — containerized
+and running on a cloud host with CI/CD.
 
 **Why it's complex:** this is integration at scale — every subsystem from Projects
 1-9 working together reliably, plus the production concerns none of them fully
@@ -199,7 +223,8 @@ deployment, plus ties back to serving an API and streaming from Project 1.
 | Prompt engineering + evaluation (D29-49) | 2 |
 | Embeddings, vector DBs, RAG (D50-63) | 3 |
 | Agents, tools, loop, function calling (D64-84) | 4, 5 |
-| Memory & agent architectures (D71-76) | 5 |
+| Agent memory — short/long-term, episodic/semantic, profiles, forgetting (D71-73) | 5 (first-class), integrated in 10; short-term also in 1 |
+| Agent architectures (D74-76) | 5 |
 | MCP (D77-78) | 6 |
 | Eval, observability, monitoring (D85-88) | 8 |
 | Capstone / deployment (D91) | 10 |
